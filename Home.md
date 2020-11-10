@@ -1,0 +1,49 @@
+# SMBMC Exporter
+
+## systemd integration
+
+For simple systemd integration, view the following `man` pages regarding the additional files required:
+
+- [`systemd.unit`](https://www.freedesktop.org/software/systemd/man/systemd.unit.html)
+- [`sysusers.conf`](https://www.freedesktop.org/software/systemd/man/systemd-sysusers.service.html)
+- an environment variable file (see the `EnvironmentFile` directive below.)
+
+
+`/usr/lib/systemd/system/prometheus-smbmc-exporter.service`
+```
+[Unit]
+Description=Prometheus exporter for smbmc metrics
+Requires=network-online.target
+After=network-online.target
+
+[Service]
+EnvironmentFile=-/etc/conf.d/prometheus-smbmc-exporter
+ExecStart=/usr/bin/smbmc-exporter $SMBMC_EXPORTER_ARGS
+ExecReload=/bin/kill -HUP $MAINPID
+User=smbmc-exporter
+Group=smbmc-exporter
+Restart=on-failure
+NoNewPrivileges=true
+ProtectSystem=true
+
+[Install]
+WantedBy=multi-user.target
+```
+
+`/etc/conf.d/prometheus-smbmc-exporter`
+```
+# Specify additional arguments to pass to prometheus-smbmc-exporter on startup
+SMBMC_EXPORTER_ARGS=""
+
+# Available arguments:
+#  --hostname TEXT        Hostname of the SMBMC web-interface.  [env var: SMBMC_HOSTNAME; required]
+#  --username TEXT        Username for the SMBMC web-interface.  [env var: SMBMC_USERNAME; required]
+#  --password TEXT        Password for the SMBMC web-interface.  [env var: SMBMC_PASSWORD; required]
+#  --listen-port INTEGER  Port for daemon to listen on. (default: 8000)  [env var: LISTEN_PORT]
+#  --listen-addr TEXT     Address for daemon to listen on. (default: 0.0.0.0) [env var: LISTEN_ADDR]
+```
+
+`/usr/lib/sysusers.d/prometheus-smbmc-exporter.conf`
+```
+u smbmc-exporter - "Prometheus smbmc exporter user"
+```

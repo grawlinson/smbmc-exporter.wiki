@@ -38,7 +38,8 @@ WantedBy=multi-user.target
 *Note*: Ensure this file is not world-readable, since it stores credentials.
 ```
 # Option 1: Specify additional arguments to pass on startup
-SMBMC_EXPORTER_ARGS=""
+[Service]
+Environment=SMBMC_EXPORTER_ARGS=""
 
 # Available arguments:
 #  --hostname TEXT        Hostname of the SMBMC web-interface.  [env var: SMBMC_HOSTNAME; required]
@@ -48,6 +49,8 @@ SMBMC_EXPORTER_ARGS=""
 #  --listen-addr TEXT     Address for daemon to listen on. (default: 0.0.0.0) [env var: LISTEN_ADDR]
 
 # Option 2: Environment Variables
+
+[Service]
 Environment=SMBMC_HOSTNAME="127.0.0.1"
 Environment=SMBMC_USERNAME="admin"
 Environment=SMBMC_PASSWORD="hunter2"

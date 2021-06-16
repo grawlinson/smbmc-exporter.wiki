@@ -49,7 +49,6 @@ Environment=SMBMC_EXPORTER_ARGS=""
 #  --listen-addr TEXT     Address for daemon to listen on. (default: 0.0.0.0) [env var: LISTEN_ADDR]
 
 # Option 2: Environment Variables
-
 [Service]
 Environment=SMBMC_HOSTNAME="127.0.0.1"
 Environment=SMBMC_USERNAME="admin"

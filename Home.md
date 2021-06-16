@@ -18,7 +18,7 @@ Requires=network-online.target
 After=network-online.target
 
 [Service]
-ExecStart=/usr/bin/smbmc-exporter $SMBMC_EXPORTER_ARGS
+ExecStart=/usr/bin/smbmc-exporter
 ExecReload=/bin/kill -HUP $MAINPID
 User=smbmc-exporter
 Group=smbmc-exporter
@@ -37,18 +37,6 @@ WantedBy=multi-user.target
 
 *Note*: Ensure this file is not world-readable, since it stores credentials.
 ```
-# Option 1: Specify additional arguments to pass on startup
-[Service]
-Environment=SMBMC_EXPORTER_ARGS=""
-
-# Available arguments:
-#  --hostname TEXT        Hostname of the SMBMC web-interface.  [env var: SMBMC_HOSTNAME; required]
-#  --username TEXT        Username for the SMBMC web-interface.  [env var: SMBMC_USERNAME; required]
-#  --password TEXT        Password for the SMBMC web-interface.  [env var: SMBMC_PASSWORD; required]
-#  --listen-port INTEGER  Port for daemon to listen on. (default: 8000)  [env var: LISTEN_PORT]
-#  --listen-addr TEXT     Address for daemon to listen on. (default: 0.0.0.0) [env var: LISTEN_ADDR]
-
-# Option 2: Environment Variables
 [Service]
 Environment=SMBMC_HOSTNAME="127.0.0.1"
 Environment=SMBMC_USERNAME="admin"
